@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burnie-Port Cup | Official Tournament Website</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        burnie: { 400: '#34d399', 500: '#10b981', 600: '#059669', 900: '#064e3b' },
+                        port: { 400: '#c084fc', 500: '#9333ea', 600: '#7e22ce', 900: '#4c1d95' },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #020617; color: #f1f5f9; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+    <script>
+        window.handleLogoFallback = function(imgEl, fallbackId) {
+            if (!imgEl) return;
+            imgEl.style.display = 'none';
+            const fb = document.getElementById(fallbackId);
+            if (fb) fb.classList.remove('hidden');
+        };
+    </script>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- STICKY TOP NAVIGATION -->
+    <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Brand -->
+            <a href="#top" class="flex items-center space-x-2.5 flex-shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 via-amber-500 to-purple-600 flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-trophy text-slate-950 text-sm"></i>
+                </div>
+                <div class="leading-tight">
+                    <span class="font-black text-sm tracking-tight text-white block">Burnie-Port Cup</span>
+                    <span class="text-[10px] text-amber-400 font-semibold uppercase tracking-wider">Est. 2006 • Revived 2020</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-6 text-xs font-semibold text-slate-300">
+                <a href="#history" class="hover:text-emerald-400 transition">History</a>
+                <a href="#results" class="hover:text-emerald-400 transition">Past Results</a>
+                <a href="#logos" class="hover:text-emerald-400 transition">Logo Evolution</a>
+                <a href="#format" class="hover:text-emerald-400 transition">Format</a>
+                <a href="#handicaps" class="hover:text-emerald-400 transition">Handicaps</a>
+                <a href="#rules" class="hover:text-emerald-400 transition">Rules Book</a>
+                <a href="#partners" class="hover:text-emerald-400 transition">Partners</a>
+            </nav>
+
+            <!-- CTA Button to Live Scoring App -->
+            <div class="flex items-center space-x-2">
+                <!-- Update this href to your live scoring app URL (e.g. ./2027/ or https://YOUR-USER.github.io/bpc-2027/) -->
+                <a href="./2027/" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 via-amber-500 to-purple-600 hover:opacity-95 text-white font-extrabold text-xs uppercase tracking-wider shadow-lg transition flex items-center space-x-1.5">
+                    <i class="fa-solid fa-golf-ball-tee"></i>
+                    <span class="hidden sm:inline">2027 Scoring App</span>
+                    <span class="sm:hidden">Live App</span>
+                </a>
+                <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 flex items-center justify-center">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-950 border-b border-slate-800 px-4 py-3 space-y-2 text-sm font-semibold text-slate-300">
+            <a href="#history" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5 hover:text-emerald-400">History &amp; Origins</a>
+            <a href="#results" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5 hover:text-emerald-400">Past Results &amp; Trophy Case</a>
+            <a href="#logos" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5 hover:text-emerald-400">Logo Evolution</a>
+            <a href="#format" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5 hover:text-emerald-400">Tournament Format</a>
+            <a href="#handicaps" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5 hover:text-emerald-400">Handicaps Explained</a>
+            <a href="#rules" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5 hover:text-emerald-400">Local Rules Book</a>
+            <a href="#partners" onclick="this.parentElement.classList.add('hidden')" class="block py-1.5 hover:text-emerald-400">Event Partners</a>
+        </div>
+    </header>
+
+    <!-- HERO / INVITATION SECTION -->
+    <section id="top" class="relative overflow-hidden border-b border-slate-800/80">
+        <!-- Ambient Glows -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-emerald-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Text Column -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/40 text-amber-300 text-xs font-bold uppercase tracking-widest shadow">
+                    <i class="fa-solid fa-star text-amber-400"></i>
+                    <span>Next Up: Sept 25 – Oct 2, 2027 • Orlando, FL</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] text-white">
+                    <span class="text-emerald-400">Burnie</span><span class="text-slate-500">-</span><span class="text-purple-400">Port</span> Cup
+                    <span class="block text-2xl sm:text-3xl font-extrabold text-amber-300 mt-2">“War at Walt’s World”</span>
+                </h1>
+
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    Twenty-four invited golfers. Two fierce captains—<strong class="text-emerald-400">Chris Burnett (Team Burnie)</strong> and <strong class="text-purple-400">Kevin Davenport (Team Port)</strong>. An unforgettable 2-day, 54-hole Ryder Cup-style showdown across 6 distinct 9-hole formats with <strong class="text-white">42 points</strong> on the line and <strong class="text-amber-300">21.5 points</strong> needed to hoist the Cup.
+                </p>
+
+                <!-- Primary Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                    <a href="./2027/" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-amber-500 to-purple-600 hover:opacity-95 text-white font-extrabold text-sm uppercase tracking-wider shadow-2xl shadow-emerald-600/20 transition transform active:scale-95 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <span>Launch 2027 Live Scoring App</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#results" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm transition flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-medal text-amber-400"></i>
+                        <span>View Trophy Case</span>
+                    </a>
+                </div>
+
+                <!-- Quick Stats Bar -->
+                <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg mx-auto lg:mx-0">
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3 text-center">
+                        <span class="text-xl sm:text-2xl font-black text-emerald-400 block">1</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Burnie Win</span>
+                    </div>
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3 text-center">
+                        <span class="text-xl sm:text-2xl font-black text-purple-400 block">2</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Port Wins</span>
+                    </div>
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3 text-center">
+                        <span class="text-xl sm:text-2xl font-black text-amber-400 block">24</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Golfers</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Logo Card -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="w-full max-w-md bg-black border border-slate-800 rounded-3xl p-6 shadow-2xl flex flex-col items-center justify-center">
+                    <img src="./logo.png" alt="War at Walt's World - Burnie-Port Cup 2027"
+                         class="w-full h-auto rounded-2xl object-contain"
+                         onerror="handleLogoFallback(this, 'hero-logo-fallback')">
+                    <div id="hero-logo-fallback" class="hidden text-center py-6 space-y-2">
+                        <p class="text-white font-black tracking-wider text-xl uppercase">War at Walt's World</p>
+                        <svg viewBox="0 0 360 220" class="w-full h-auto mx-auto">
+                            <line x1="85" y1="60" x2="145" y2="115" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M85,35 C45,45 45,105 85,115 C110,120 125,95 110,60 Z" fill="#16a34a" stroke="#15803d" stroke-width="3"/>
+                            <line x1="275" y1="60" x2="215" y2="115" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M275,35 C315,45 315,105 275,115 C250,120 235,95 250,60 Z" fill="#7e22ce" stroke="#6b21a8" stroke-width="3"/>
+                            <circle cx="180" cy="115" r="56" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+                            <path d="M160,82 L200,82 L195,112 C192,122 168,122 165,112 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                            <rect x="176" y="118" width="8" height="16" fill="#eab308"/>
+                            <rect x="166" y="134" width="28" height="8" rx="2" fill="#334155"/>
+                            <path d="M110,145 L250,145 L240,180 L120,180 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+                            <text x="180" y="168" text-anchor="middle" font-weight="900" font-size="18" fill="#1e293b">
+                                <tspan fill="#16a34a">Burnie</tspan>-<tspan fill="#7e22ce">Port</tspan> <tspan fill="#eab308">Cup</tspan>
+                            </text>
+                        </svg>
+                        <p class="text-xs font-bold text-slate-400">Upload <code class="text-amber-300">logo.png</code> to display your 2027 crest</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT SECTIONS -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-20">
+
+        <!-- 1. HISTORY OF THE BPC NAME -->
+        <section id="history" class="scroll-mt-24 space-y-6">
+            <div class="border-l-4 border-amber-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">2006 Origins</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">History of the Burnie-Port Name</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3 text-sm text-slate-300 leading-relaxed shadow-lg">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-hat-cowboy text-amber-400"></i> The Knickers Invitational (2006)
+                    </h3>
+                    <p>In 2006, <strong>Chris Burnett</strong> and <strong>Kevin Davenport</strong> started the concept of a 2-person golf contest during the golf tournament at the annual sales meeting for their employer at the time. The name of their contest: <strong>The Burnie-Port Knickers Invitational</strong>.</p>
+                    <p>The “Knickers” portion of the name honored the history of the game by wearing traditional golf attire from head to toe. Despite a well-thought-out plan for an invitation-only event, the company’s President felt their “little” 2-person contest was creating more excitement than the main golf tournament—so only Chris and Kevin showed up in full traditional attire (and wore it proudly).</p>
+                </div>
+
+                <div class="bg-slate-900/80 border border-emerald-900/60 rounded-2xl p-6 space-y-3 text-sm text-slate-300 leading-relaxed shadow-lg">
+                    <h3 class="text-lg font-bold text-emerald-400 flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-amber-400"></i> The 2020 Revival in Scottsdale
+                    </h3>
+                    <p>Fourteen years later in 2020, Chris and Kevin revived the vision as an annual Ryder Cup-style golf weekend—a chance to compete, unplug from reality, and connect with great friends.</p>
+                    <p>The inaugural Burnie-Port Cup Weekend teed off in <strong>Scottsdale, AZ</strong> at TPC Scottsdale (Champions Course) during Waste Management Open weekend, launching a lasting tradition of friendly rivalries, unforgettable memories, and fierce team pride.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PAST RESULTS & TROPHY CASE -->
+        <section id="results" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="border-l-4 border-emerald-500 pl-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Cup History &amp; All-Time Ledger</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">Past Results &amp; Trophy Case</h2>
+                </div>
+                <div class="flex items-center space-x-3 text-xs font-bold">
+                    <span class="px-3.5 py-2 rounded-xl bg-emerald-950/60 border border-emerald-800/70 text-emerald-300">Team Burnie: 1 Win</span>
+                    <span class="px-3.5 py-2 rounded-xl bg-purple-950/60 border border-purple-800/70 text-purple-300">Team Port: 2 Wins</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 2020 -->
+                <article class="bg-slate-900/80 border border-purple-900/60 rounded-2xl overflow-hidden shadow-lg flex flex-col">
+                    <div class="p-4 border-b border-slate-800 flex justify-between items-start gap-2">
+                        <div>
+                            <h3 class="font-bold text-white text-base">2020 • Scottsdale, AZ</h3>
+                            <p class="text-xs text-slate-400">Inaugural Cup • TPC Scottsdale</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-purple-950 border border-purple-700 text-purple-300 font-bold text-[10px] flex-shrink-0">Port Won</span>
+                    </div>
+                    <div class="bg-black/70 p-2 flex-1 flex items-center justify-center min-h-[200px]">
+                        <img src="./2020BPCField.png" alt="2020 Burnie-Port Cup Field" class="w-full h-48 object-cover rounded-xl"
+                             onerror="handleLogoFallback(this, 'fb-2020-field')">
+                        <div id="fb-2020-field" class="hidden text-center text-slate-500 p-4">
+                            <i class="fa-solid fa-users text-2xl mb-1 opacity-60"></i>
+                            <span class="text-xs block font-semibold text-slate-300">2020 Field Photo</span>
+                            <span class="text-[10px]">Upload <code class="text-amber-300">2020BPCField.png</code></span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2023 -->
+                <article class="bg-slate-900/80 border border-purple-900/60 rounded-2xl overflow-hidden shadow-lg flex flex-col">
+                    <div class="p-4 border-b border-slate-800 flex justify-between items-start gap-2">
+                        <div>
+                            <h3 class="font-bold text-white text-base">2023 • Myrtle Beach, SC</h3>
+                            <p class="text-xs text-slate-400">Edition II • Coastal Carolinas</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-purple-950 border border-purple-700 text-purple-300 font-bold text-[10px] flex-shrink-0">Port Won</span>
+                    </div>
+                    <div class="bg-black/70 p-2 flex-1 flex items-center justify-center min-h-[200px]">
+                        <img src="./2023BPCField.png" alt="2023 Burnie-Port Cup Field" class="w-full h-48 object-cover rounded-xl"
+                             onerror="handleLogoFallback(this, 'fb-2023-field')">
+                        <div id="fb-2023-field" class="hidden text-center text-slate-500 p-4">
+                            <i class="fa-solid fa-users text-2xl mb-1 opacity-60"></i>
+                            <span class="text-xs block font-semibold text-slate-300">2023 Field Photo</span>
+                            <span class="text-[10px]">Upload <code class="text-amber-300">2023BPCField.png</code></span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2025 -->
+                <article class="bg-slate-900/80 border border-emerald-900/60 rounded-2xl overflow-hidden shadow-lg flex flex-col">
+                    <div class="p-4 border-b border-slate-800 flex justify-between items-start gap-2">
+                        <div>
+                            <h3 class="font-bold text-white text-base">2025 • Southeast TN</h3>
+                            <p class="text-xs text-slate-400">Edition III • Chattanooga Valley</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-950 border border-emerald-700 text-emerald-300 font-bold text-[10px] flex-shrink-0">Burnie Won</span>
+                    </div>
+                    <div class="bg-black/70 p-2 flex-1 flex items-center justify-center min-h-[200px]">
+                        <img src="./2025BPCField.png" alt="2025 Burnie-Port Cup Field" class="w-full h-48 object-cover rounded-xl"
+                             onerror="handleLogoFallback(this, 'fb-2025-field')">
+                        <div id="fb-2025-field" class="hidden text-center text-slate-500 p-4">
+                            <i class="fa-solid fa-users text-2xl mb-1 opacity-60"></i>
+                            <span class="text-xs block font-semibold text-slate-300">2025 Field Photo</span>
+                            <span class="text-[10px]">Upload <code class="text-amber-300">2025BPCField.png</code></span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. LOGO EVOLUTION -->
+        <section id="logos" class="scroll-mt-24 space-y-6">
+            <div class="border-l-4 border-purple-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Crest Archive</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">Evolution of the BPC Logo</h2>
+            </div>
+
+            <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">
+                Every Burnie-Port Cup crest tells the story of that year’s host city while keeping the core traditions intact: the <strong class="text-emerald-400">Green Driver</strong> for Team Burnie, the <strong class="text-purple-400">Purple Putter</strong> for Team Port, and the championship trophy front and center.
+            </p>
+
+            <!-- 2006 Banner -->
+            <div class="bg-slate-900/90 border border-amber-500/40 rounded-2xl p-5 flex flex-col items-center text-center space-y-3">
+                <span class="text-xs font-black uppercase tracking-wider text-amber-400">2006 • The Original Knickers Invitational Banner</span>
+                <div class="w-full max-w-2xl bg-black rounded-xl border border-slate-800 p-4 flex items-center justify-center">
+                    <img src="./logo2006.png" alt="2006 Knickers Invitational" class="w-full max-h-24 object-contain"
+                         onerror="handleLogoFallback(this, 'fb-logo-2006')">
+                    <div id="fb-logo-2006" class="hidden text-slate-400 text-xs py-2">Upload <code class="text-amber-300">logo2006.png</code></div>
+                </div>
+            </div>
+
+            <!-- 2020, 2023, 2025, 2027 Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-slate-900/90 border border-emerald-500/30 rounded-2xl p-4 text-center space-y-2">
+                    <span class="text-xs font-black text-emerald-400">2020 • Scottsdale</span>
+                    <div class="aspect-square bg-black rounded-xl border border-slate-800 p-2 flex items-center justify-center">
+                        <img src="./logo2020.png" alt="2020 Logo" class="max-h-full max-w-full object-contain" onerror="handleLogoFallback(this, 'fb-l2020')">
+                        <div id="fb-l2020" class="hidden text-[10px] text-slate-400">logo2020.png</div>
+                    </div>
+                </div>
+                <div class="bg-slate-900/90 border border-purple-500/30 rounded-2xl p-4 text-center space-y-2">
+                    <span class="text-xs font-black text-purple-400">2023 • Myrtle Beach</span>
+                    <div class="aspect-square bg-black rounded-xl border border-slate-800 p-2 flex items-center justify-center">
+                        <img src="./logo2023.png" alt="2023 Logo" class="max-h-full max-w-full object-contain" onerror="handleLogoFallback(this, 'fb-l2023')">
+                        <div id="fb-l2023" class="hidden text-[10px] text-slate-400">logo2023.png</div>
+                    </div>
+                </div>
+                <div class="bg-slate-900/90 border border-sky-500/30 rounded-2xl p-4 text-center space-y-2">
+                    <span class="text-xs font-black text-sky-400">2025 • Southeast TN</span>
+                    <div class="aspect-square bg-black rounded-xl border border-slate-800 p-2 flex items-center justify-center">
+                        <img src="./logo2025.png" alt="2025 Logo" class="max-h-full max-w-full object-contain" onerror="handleLogoFallback(this, 'fb-l2025')">
+                        <div id="fb-l2025" class="hidden text-[10px] text-slate-400">logo2025.png</div>
+                    </div>
+                </div>
+                <div class="bg-slate-900/90 border border-amber-500/40 rounded-2xl p-4 text-center space-y-2">
+                    <span class="text-xs font-black text-amber-400">2027 • Orlando, FL</span>
+                    <div class="aspect-square bg-black rounded-xl border border-slate-800 p-2 flex items-center justify-center">
+                        <img src="./logo.png" alt="2027 Logo" class="max-h-full max-w-full object-contain" onerror="handleLogoFallback(this, 'fb-l2027')">
+                        <div id="fb-l2027" class="hidden text-[10px] text-slate-400">logo.png</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TOURNAMENT FORMAT -->
+        <section id="format" class="scroll-mt-24 space-y-6">
+            <div class="border-l-4 border-emerald-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">24 Players • 2 Days • 42 Total Points</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">Championship Format</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Day 1 -->
+                <div class="bg-slate-900/80 border border-emerald-900/60 rounded-2xl p-6 space-y-3 text-sm text-slate-300 shadow-lg">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                        <h3 class="font-extrabold text-emerald-400 text-lg">Day 1 — 27 Holes</h3>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-950 border border-emerald-800 text-emerald-300 text-xs font-bold">18 Points</span>
+                    </div>
+                    <p><strong class="text-white">• Session 1 — Scramble (6 Pts):</strong> Both teammates hit from each spot, choose the best shot, and play from there until holed.</p>
+                    <p><strong class="text-white">• Session 2 — Better Score (6 Pts):</strong> Each golfer plays their own ball; the lower net score of the two partners counts.</p>
+                    <p><strong class="text-white">• Session 3 — Combined Score (6 Pts):</strong> Each golfer plays their own ball; the combined net total of both partners determines the hole winner.</p>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="bg-slate-900/80 border border-purple-900/60 rounded-2xl p-6 space-y-3 text-sm text-slate-300 shadow-lg">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                        <h3 class="font-extrabold text-purple-400 text-lg">Day 2 — 27 Holes</h3>
+                        <span class="px-2.5 py-1 rounded-lg bg-purple-950 border border-purple-800 text-purple-300 text-xs font-bold">24 Points</span>
+                    </div>
+                    <p><strong class="text-white">• Session 1 — Shamble (6 Pts):</strong> Both players tee off, select the best drive, and each plays their own ball net into the hole.</p>
+                    <p><strong class="text-white">• Session 2 — Alternate Shot (6 Pts):</strong> Partners alternate hitting the same golf ball (and alternate tee shots) until holed.</p>
+                    <p><strong class="text-white">• Session 3 — Singles (12 Pts):</strong> Every player competes in a 1-on-1 match play showdown for 1 full point each.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. HANDICAPS EXPLAINED -->
+        <section id="handicaps" class="scroll-mt-24 space-y-6">
+            <div class="border-l-4 border-amber-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">USGA Rules of Handicapping</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">Handicaps Explained</h2>
+            </div>
+
+            <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-4 text-sm text-slate-300 leading-relaxed shadow-lg">
+                <p>Everyone is assigned a <strong class="text-white">Handicap Index (HI)</strong>. Players without an active GHIN use the <strong class="text-emerald-400">70% Rule</strong>—70% of the score they typically shoot on an average par 72 course. Course Handicap (CH) is calculated per session tee box, adjusted by the USGA Appendix C format allowance below to get Playing Handicap (PH), and all matches play off the lowest PH in the match.</p>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-700 bg-slate-950">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-900 text-amber-400 border-b border-slate-700">
+                                <th class="p-3 font-bold">Player on Team</th>
+                                <th class="p-3 font-bold">Four-Ball</th>
+                                <th class="p-3 font-bold">Combined</th>
+                                <th class="p-3 font-bold">Scramble</th>
+                                <th class="p-3 font-bold">Greensomes</th>
+                                <th class="p-3 font-bold">Alt Shot</th>
+                                <th class="p-3 font-bold">Shamble</th>
+                                <th class="p-3 font-bold">Singles</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800">
+                            <tr>
+                                <td class="p-3 font-bold text-emerald-400">Lower Handicap</td>
+                                <td class="p-3 text-white font-semibold">90%</td>
+                                <td class="p-3 text-white font-semibold">100%</td>
+                                <td class="p-3 text-white font-semibold">35%</td>
+                                <td class="p-3 text-white font-semibold">60%</td>
+                                <td class="p-3 text-white font-semibold">50%</td>
+                                <td class="p-3 text-white font-semibold">70%</td>
+                                <td class="p-3 text-white font-semibold">100%</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-purple-400">Higher Handicap</td>
+                                <td class="p-3 text-white font-semibold">90%</td>
+                                <td class="p-3 text-white font-semibold">100%</td>
+                                <td class="p-3 text-white font-semibold">15%</td>
+                                <td class="p-3 text-white font-semibold">40%</td>
+                                <td class="p-3 text-white font-semibold">50%</td>
+                                <td class="p-3 text-white font-semibold">70%</td>
+                                <td class="p-3 text-white font-semibold">100%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONDENSED LOCAL RULES BOOK -->
+        <section id="rules" class="scroll-mt-24 space-y-6">
+            <div class="border-l-4 border-rose-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-400">USGA + BPC Modifications</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">Official Local Rules Summary</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-300">
+                <div class="bg-slate-900/80 border border-emerald-900/50 rounded-2xl p-5 space-y-2">
+                    <h3 class="font-bold text-emerald-400 text-base">1. Preferred Lies Everywhere</h3>
+                    <p>Move your ball up to <strong class="text-white">one scorecard length (no closer to the hole)</strong> anywhere on the course without penalty, staying within the same type of lie (bunkers may be raked first).</p>
+                </div>
+                <div class="bg-slate-900/80 border border-amber-900/50 rounded-2xl p-5 space-y-2">
+                    <h3 class="font-bold text-amber-400 text-base">2. Yellow &amp; Red Penalty Areas</h3>
+                    <p>Clubs <strong class="text-white">may be grounded</strong> in penalty areas. Standard +1 stroke relief applies (stroke-and-distance, back-on-the-line, or 2 club-lengths lateral / opposite edge for Red).</p>
+                </div>
+                <div class="bg-slate-900/80 border border-rose-900/50 rounded-2xl p-5 space-y-2">
+                    <h3 class="font-bold text-rose-400 text-base">3. Lost Ball &amp; Out of Bounds</h3>
+                    <p><strong class="text-white">Lost Ball (MLR E-5):</strong> BPC modified <strong class="text-amber-300">+1 stroke</strong> drop near estimated rest spot. <strong class="text-white">Out of Bounds:</strong> <strong class="text-rose-400">+2 strokes</strong> drop in the general area between point A and fairway edge.</p>
+                </div>
+                <div class="bg-slate-900/80 border border-purple-900/50 rounded-2xl p-5 space-y-2">
+                    <h3 class="font-bold text-purple-400 text-base">4. Unplayable Ball</h3>
+                    <p>General area: +1 stroke (stroke-and-distance, back-on-the-line, or 2 club-lengths lateral). In a bunker: +1 stroke to stay inside bunker, or <strong class="text-amber-300">+2 strokes</strong> to drop outside on the back-on-the-line.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. EVENT PARTNERS -->
+        <section id="partners" class="scroll-mt-24 space-y-6">
+            <div class="border-l-4 border-emerald-500 pl-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Official Sponsors &amp; Supporters</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">Event Partners</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <a href="https://phigolf.com/" target="_blank" rel="noopener noreferrer"
+                   class="group bg-slate-900/90 border border-slate-700 hover:border-emerald-500/70 rounded-2xl p-5 shadow-lg transition flex flex-col justify-between space-y-4">
+                    <div class="w-full h-24 bg-white rounded-xl flex items-center justify-center p-4 overflow-hidden">
+                        <img src="./partner_phigolf.png" alt="Phigolf" class="max-h-full max-w-full object-contain"
+                             onerror="handleLogoFallback(this, 'fb-phigolf')">
+                        <div id="fb-phigolf" class="hidden font-black text-slate-900 text-xl tracking-tight">Phigolf</div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="font-extrabold text-white text-base">Phigolf</h3>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Official Partner</span>
+                        </div>
+                        <span class="text-xs font-bold text-emerald-400 group-hover:translate-x-0.5 transition">Visit <i class="fa-solid fa-arrow-up-right-from-square ml-0.5"></i></span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800 bg-slate-950 py-10 px-4 sm:px-6 text-center text-xs text-slate-400 space-y-3">
+        <div class="flex items-center justify-center space-x-2 text-white font-black text-sm">
+            <span class="text-emerald-400">Burnie</span>-<span class="text-purple-400">Port</span> <span class="text-amber-400">Cup</span>
+        </div>
+        <p>Official Tournament Archive &amp; Player Hub • Est. 2006 • Revived 2020</p>
+        <p class="pt-1">
+            <a href="./2027/" class="text-emerald-400 hover:underline font-bold">Launch 2027 Live Scoring App →</a>
+        </p>
+    </footer>
+
+</body>
+</html>
